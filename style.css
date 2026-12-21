@@ -1,5 +1,12 @@
 body
 {
-    background-color: rgb(39, 54, 85)
-    
+    background: radial-gradient(ellipse at center, rgb(39, 54, 85) 50%, rgba(20, 110, 108, 0.997) 90%);
+    text-align: center;
+}
+
+.input
+{
+    text-align: center;
+    align-items: center;
+    align-self: center;
 }
