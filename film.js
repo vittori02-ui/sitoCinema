@@ -1,3 +1,4 @@
+/*
 async function caricaFilm()
 {
     const risposta=await fetch("film.json");
@@ -16,4 +17,38 @@ async function caricaFilm()
     });
 }
 
-caricaFilm();
+caricaFilm();*/
+function creaScheda(f,indice)
+{
+    const scheda=document.createElement("div");
+    scheda.className="scheda";
+    const img=document.createElement("img");
+    img.src=f.locandina;
+    img.alt=f.titolo;
+    const titolo=document.createElement("h2");
+    titolo.textContent=f.titolo;
+    const info=document.createElement("p");
+    info.textContent=f.genere+"\n Durata "+ f.durata+"min";
+    const orario=document.createElement("p");
+    orario.textContent="Orario "+f.orario;
+    scheda.appendChild(img);
+    scheda.appendChild(titolo);
+    scheda.appendChild(info);
+    scheda.appendChild(orario);
+    scheda.addEventListener("click",function()
+    {
+        localStorage.setItem("filmScelto",indice);
+        //window.location.href="sala.html";
+    });
+    return scheda;
+}
+
+function mostraFilm()
+{
+    const cont=document.getElementById("elencoFilm");
+    elencoFilm.forEach(function (f,indice)
+    {
+        cont.appendChild(creaScheda(f,indice));
+    });
+}
+mostraFilm();
