@@ -1,16 +1,29 @@
 /*
 parte del codice della prima pagina
 */
+//localStorage.clear();
+//if(localStorage.length!=0)window.location.href="film.html";
 var bottone=document.getElementById("invia");
 bottone.addEventListener("click",salva);
 console.log(localStorage.getItem("numFile"));
 console.log(localStorage.getItem("postiTotali"));
 console.log(localStorage.getItem("postiOccupati"));
+var numFile;
+var postiTotali;
+var postiOccupati;
 function salva()
 {
+    numFile=document.getElementById("numFile").value;
+    postiTotali=document.getElementById("postiTotali").value;
+    postiOccupati=document.getElementById("postiOccupati").value;
     //alert("entrato");
-    localStorage.setItem("numFile",document.getElementById("numFile").value);
-    localStorage.setItem("postiTotali",document.getElementById("postiTotali").value);
-    localStorage.setItem("postiOccupati",document.getElementById("postiOccupati").value);
+    if(numFile==""||postiTotali==""||postiOccupati=="")
+    {
+        alert("STAI ATTENTO!!!\nCompila tutti i campi");
+        return;
+    }
+    localStorage.setItem("numFile",numFile);
+    localStorage.setItem("postiTotali",postiTotali);
+    localStorage.setItem("postiOccupati",postiOccupati);
     window.location.href="film.html";
 }
