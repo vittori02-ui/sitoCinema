@@ -46,3 +46,26 @@ div
 {
     background-color: lightseagreen;
 }
+
+.pagina_film #elencoFilm
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: auto 0;
+}
+.pagina_film .scheda
+{
+    background-color: lightblue;
+    width: 220px;
+    padding: 15px;
+    border-radius: 20px;
+    color: black;
+}
+
+.pagina_film .scheda img
+{
+    width: 100%;
+    border-radius: 12px;
+}
