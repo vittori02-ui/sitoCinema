@@ -35,15 +35,25 @@ function creaScheda(f,indice)
     durata.textContent="Durata: "+ f.durata+"min";
     const orario=document.createElement("p");
     orario.textContent="Orario: "+f.orario;
+    const dialogo=document.createElement("details");
+    const sum=document.createElement("summary");
+    sum.textContent="TRAMA";
+    const info2=document.createElement("p");
+    info2.textContent=f.info;
+    dialogo.appendChild(sum);
+    dialogo.appendChild(info2);
+    //console.log(f.info);
     scheda.appendChild(img);
     scheda.appendChild(titolo);
     scheda.appendChild(info);
     scheda.appendChild(durata);
     scheda.appendChild(orario);
+    scheda.appendChild(dialogo);
     scheda.addEventListener("click",function()
     {
         localStorage.setItem("filmScelto",indice);
         //window.location.href="sala.html";
+        console.log("suca");
     });
     return scheda;
 }
