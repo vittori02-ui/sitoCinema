@@ -18,22 +18,27 @@ async function caricaFilm()
 }
 
 caricaFilm();*/
+
+var bottoneAvanti=document.getElementById("avanti");
 function creaScheda(f,indice)
 {
     const scheda=document.createElement("div");
     scheda.className="scheda";
+    const titolo=document.createElement("h2");
+    titolo.textContent=f.titolo;
     const img=document.createElement("img");
     img.src=f.locandina;
     img.alt=f.titolo;
-    const titolo=document.createElement("h2");
-    titolo.textContent=f.titolo;
     const info=document.createElement("p");
-    info.textContent=f.genere+"\n Durata "+ f.durata+"min";
+    info.textContent=f.genere;
+    const durata=document.createElement("p");
+    durata.textContent="Durata: "+ f.durata+"min";
     const orario=document.createElement("p");
-    orario.textContent="Orario "+f.orario;
+    orario.textContent="Orario: "+f.orario;
     scheda.appendChild(img);
     scheda.appendChild(titolo);
     scheda.appendChild(info);
+    scheda.appendChild(durata);
     scheda.appendChild(orario);
     scheda.addEventListener("click",function()
     {
@@ -51,4 +56,6 @@ function mostraFilm()
         cont.appendChild(creaScheda(f,indice));
     });
 }
+
 mostraFilm();
+

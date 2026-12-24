@@ -49,7 +49,7 @@ const elencoFilm=[
         locandina:"img/matrix.jpg"
     },
     {
-        titolo:"La vita è bella",
+        titolo:"La vita e bella",
         durata:116,
         genere:"Commedia drammatica",
         orario:"16:30",
