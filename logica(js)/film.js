@@ -35,19 +35,27 @@ function creaScheda(f,indice)
     durata.textContent="Durata: "+ f.durata+"min";
     const orario=document.createElement("p");
     orario.textContent="Orario: "+f.orario;
+    const prezzo=document.createElement("p");
+    prezzo.textContent="Prezzo: "+f.prezzo+" €";
     const dialogo=document.createElement("details");
+    dialogo.className="trama";
     const sum=document.createElement("summary");
     sum.textContent="TRAMA";
     const info2=document.createElement("p");
     info2.textContent=f.info;
     dialogo.appendChild(sum);
     dialogo.appendChild(info2);
+    dialogo.addEventListener("click",function(e)
+    {
+        e.stopPropagation(); //per non far contare il click
+    });
     //console.log(f.info);
     scheda.appendChild(img);
     scheda.appendChild(titolo);
     scheda.appendChild(info);
     scheda.appendChild(durata);
     scheda.appendChild(orario);
+    scheda.appendChild(prezzo);
     scheda.appendChild(dialogo);
     scheda.addEventListener("click",function()
     {

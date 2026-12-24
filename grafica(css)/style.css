@@ -102,3 +102,31 @@ div
     transform: scale(1.05);
     background-color: lightseagreen;
 }
+
+.pagina_film .trama
+{
+    margin-top: 12px;
+    text-align: left;
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.pagina_film .trama summary
+{
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+.pagina_film .trama summary:hover
+{
+    color: darkslategray;
+}
+
+.pagina_film .trama p
+{
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+}

@@ -22,6 +22,11 @@ function salva()
         alert("STAI ATTENTO!!!\nCompila tutti i campi");
         return;
     }
+    if(Number(postiOccupati)>Number(postiTotali))
+    {
+        alert("Hai messo piu posti occupati");
+        return;
+    }
     localStorage.setItem("numFile",numFile);
     localStorage.setItem("postiTotali",postiTotali);
     localStorage.setItem("postiOccupati",postiOccupati);
