@@ -13,18 +13,23 @@ var postiTotali;
 var postiOccupati;
 function salva()
 {
-    numFile=document.getElementById("numFile").value;
-    postiTotali=document.getElementById("postiTotali").value;
-    postiOccupati=document.getElementById("postiOccupati").value;
+    numFile=Number(document.getElementById("numFile").value);
+    postiTotali=Number(document.getElementById("postiTotali").value);
+    postiOccupati=Number(document.getElementById("postiOccupati").value);
     //alert("entrato");
-    if(numFile==""||postiTotali==""||postiOccupati=="")
+    if(numFile<=0||postiTotali<=0||postiOccupati<=0)
     {
         alert("STAI ATTENTO!!!\nCompila tutti i campi");
         return;
     }
-    if(Number(postiOccupati)>Number(postiTotali))
+    if(postiOccupati>postiTotali)
     {
         alert("Hai messo piu posti occupati");
+        return;
+    }
+    if(numFile>postiTotali)
+    {
+        alert("Non mettere tante file rispetto ai posti max");
         return;
     }
     localStorage.setItem("numFile",numFile);

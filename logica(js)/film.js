@@ -1,5 +1,5 @@
 /*
-async function caricaFilm()
+async function caricaFilm()  per file json
 {
     const risposta=await fetch("film.json");
     const elenco=await risposta.json();
@@ -47,9 +47,23 @@ function aggCarello()
     {
         totale+=filmUnici[i].prezzo*quantita[i];
         const riga=document.createElement("li");
-        riga.textContent=filmUnici[i].titolo+" x"+quantita[i]+" - "+(filmUnici[i].prezzo*quantita[i]).toFixed(2)+" €";
+        const testoRiga=document.createElement("span");
+        testoRiga.textContent=filmUnici[i].titolo+" x"+quantita[i]+" - "+(filmUnici[i].prezzo*quantita[i]).toFixed(2)+" €";
+        riga.appendChild(testoRiga);
         lista.appendChild(riga);
+        const cestino=document.createElement("button");
+        cestino.textContent="🗑️";
+        cestino.className="cestino";
+        cestino.title="Rimuovi";
+        cestino.addEventListener("click",function ()
+        {
+            rimuovi(filmUnici[i]);
+        });
+        riga.appendChild(cestino);
     }
+    //console.log(filmScelti);
+    console.log(filmUnici);
+    console.log(quantita);
     carello.appendChild(lista);
     const testo=document.createElement("p");
     testo.textContent="Totale: "+totale.toFixed(2)+" €";
@@ -75,6 +89,17 @@ function aggCarello()
     }
     console.log(filmScelti);
     console.log(filmDopp);*/
+}
+
+function rimuovi(film)
+{
+    const pos=filmScelti.indexOf(film);
+    if(pos!=-1)
+    {
+        filmScelti.splice(pos,1);
+    }
+    aggCarello();
+    if(filmScelti.length==0)carello.classList.remove("visibile");
 }
 
 function creaScheda(f,indice)

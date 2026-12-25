@@ -168,3 +168,25 @@ h1
     margin-bottom: 12px;
     line-break: 1.5;
 }
+
+.pagina_film aside li
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina_film .cestino
+{
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.pagina_film .cestino:hover
+{
+    transform: scale(1.3);
+}
