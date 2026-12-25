@@ -20,6 +20,21 @@ async function caricaFilm()
 caricaFilm();*/
 
 var bottoneAvanti=document.getElementById("avanti");
+var carello=document.querySelector("aside");
+var filmScelti=[];
+
+function aggCarello()
+{
+    const lista=document.getElementById("listaCarello");
+    lista.innerHTML="";
+    filmScelti.forEach(function (f)
+    {
+        const voce=document.createElement("li");
+        voce.textContent=f.titolo+" - "+f.prezzo.toFixed(2)+"€";
+        lista.appendChild(voce);
+    });
+}
+
 function creaScheda(f,indice)
 {
     const scheda=document.createElement("div");
@@ -59,8 +74,8 @@ function creaScheda(f,indice)
     scheda.appendChild(dialogo);
     scheda.addEventListener("click",function()
     {
-        localStorage.setItem("filmScelto",indice);
-        //window.location.href="sala.html";
+        filmScelti.push(f);
+        aggCarello();
         console.log("suca");
     });
     return scheda;

@@ -48,7 +48,7 @@ div
     transform: scale(1.10);
     background-color: lightseagreen;
 }
-
+/*pagina film*/
 .pagina_film #elencoFilm
 {
     display: flex;
@@ -129,4 +129,24 @@ div
     margin: 8px 0 0;
     font-size: 14px;
     line-height: 1.4;
+}
+
+.pagina_film aside
+{
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: white;
+    color: black;
+    border-radius: 20px 0 0 20px;
+}
+
+.pagina_film aside.visibile
+{
+    display: block;
 }
