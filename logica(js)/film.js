@@ -33,6 +33,17 @@ function aggCarello()
         voce.textContent=f.titolo+" - "+f.prezzo.toFixed(2)+"€";
         lista.appendChild(voce);
     });
+    /*
+    let filmDopp=[filmScelti.length];
+    for(var i=0;i<filmScelti.length;i++)
+    {
+        for(var j=0;j<filmScelti.length;i++)
+        {
+            if(filmScelti[j]==filmScelti[i])filmDopp[i]++;
+        }
+    }
+    console.log(filmScelti);
+    console.log(filmDopp);*/
 }
 
 function creaScheda(f,indice)
@@ -76,7 +87,8 @@ function creaScheda(f,indice)
     {
         filmScelti.push(f);
         aggCarello();
-        console.log("suca");
+        carello.classList.add("visibile");
+        //console.log("suca");
     });
     return scheda;
 }

@@ -29,7 +29,7 @@ h1
 {
     margin-top: 30px;
 }
-div
+#dati
 {
     margin-top:auto;
 }
@@ -131,19 +131,31 @@ div
     line-height: 1.4;
 }
 
+.pagina_film #contenuto
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap:30px;
+    width: 100%;
+    margin: auto 0;
+}
+
+.pagina_film #elencoFilm
+{
+    margin:0;
+}
+
 .pagina_film aside
 {
     display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 260px;
-    height: 100vh;
-    box-sizing: border-box;
+    width: 300px;
     padding: 20px;
-    background-color: white;
+    background-color: blanchedalmond;
     color: black;
-    border-radius: 20px 0 0 20px;
+    border-radius: 15px;
+    text-align: left;
+    margin-right: 50px;
 }
 
 .pagina_film aside.visibile
