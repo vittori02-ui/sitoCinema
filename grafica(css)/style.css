@@ -149,7 +149,7 @@ h1
 .pagina_film aside
 {
     display: none;
-    width: 300px;
+    width: 600px;
     padding: 20px;
     background-color: blanchedalmond;
     color: black;
@@ -161,4 +161,10 @@ h1
 .pagina_film aside.visibile
 {
     display: block;
+}
+
+.pagina_film aside li
+{
+    margin-bottom: 12px;
+    line-break: 1.5;
 }
