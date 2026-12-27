@@ -160,3 +160,17 @@ function mostraFilm()
 
 mostraFilm();
 
+bottoneAvanti.addEventListener("click",function ()
+{
+    if(filmScelti.length==0)
+    {
+        alert("Devi selezionare almeno un film");
+        return;
+    }
+    const indici=filmScelti.map(function (f)
+    {
+        return elencoFilm.indexOf(f);
+    });
+    localStorage.setItem("carello",JSON.stringify(indici));
+    window.location.href="sala.html";
+});

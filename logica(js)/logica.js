@@ -19,7 +19,7 @@ function salva()
     //alert("entrato");
     if(numFile<=0||postiTotali<=0||postiOccupati<=0)
     {
-        alert("STAI ATTENTO!!!\nCompila tutti i campi");
+        alert("STAI ATTENTO!!!\nCompila tutti i campi con numeri positivi e coerenti");
         return;
     }
     if(postiOccupati>postiTotali)
