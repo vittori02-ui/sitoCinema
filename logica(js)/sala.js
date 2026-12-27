@@ -44,7 +44,7 @@ function contaFilm()
     }
 }
 
-function filmOccupati()
+function filmOccupati(k)
 {
     let chiave="occupati"+elencoFilm.indexOf(filmUnici[k]);
     let salvata=localStorage.getItem(chiave);
@@ -121,6 +121,7 @@ function filmOccupati()
                     posto.addEventListener("click",function ()
                     {
                         const scelti=selezionati[k];
+                        console.log(scelti);
                         const pos=scelti.indexOf(id);
                         if(pos!=-1)
                         {
@@ -211,13 +212,15 @@ document.getElementById("indietro").addEventListener("click",function ()
     localStorage.setItem("carello",JSON.stringify(indici));
     window.location.href="film.html";
 });
-
-for(let k=0;k<filmUnici;k++)
+contaFilm();
+for(let k=0;k<filmUnici.length;k++)
 {
     selezionati[k]=selezionati[k].slice(0,quant[k]);
 }
-
-contaFilm();
+salvaPosti();
+console.log("indici",indici);
+console.log("postiSalvati",postiSalvati);
+console.log("selezionati",selezionati);
 mostraSala();
 mostraDati();
 aggCarelloSala();
