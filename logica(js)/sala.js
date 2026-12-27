@@ -212,6 +212,20 @@ document.getElementById("indietro").addEventListener("click",function ()
     localStorage.setItem("carello",JSON.stringify(indici));
     window.location.href="film.html";
 });
+document.getElementById("conferma").addEventListener("click",function ()
+{
+    for(let k=0;k<filmUnici.length;k++)
+    {
+        if(selezionati[k].length!=quant[k])
+        {
+            alert("Per "+filmUnici[k].titolo+" devi scegliere "+quant[k]+" posti.");
+            return;
+        }
+    }
+    salvaPosti();
+    window.location.href="riepilogo.html";
+});
+
 contaFilm();
 for(let k=0;k<filmUnici.length;k++)
 {

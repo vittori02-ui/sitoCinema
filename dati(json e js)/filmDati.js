@@ -21,14 +21,14 @@ const elencoFilm=[
         locandina:"../img/incpetion.jpg"
     },
     {
-        titolo:"Pulp Fiction",
-        durata:154,
-        genere:"Thriller",
-        orario:"22:15",
-        prezzo:8.50,
-        info:"Los Angeles, tra bar, motel e appartamenti. Due sicari, un pugile che non vuole perdere un incontro truccato, la moglie di un boss e una coppia di rapinatori da tavola calda vedono le loro storie intrecciarsi. Il film racconta tutto fuori ordine cronologico, tra dialoghi taglienti e violenza improvvisa.",
-        locandina:"../img/pulpFictio.jpg"
-    },
+        titolo:"Il Signore degli Anelli - La Compagnia dell'Anello",
+        durata:178,
+        genere:"Fantasy",
+        orario:"20:30",
+        prezzo:9.00,
+        info:"Il giovane hobbit Frodo Baggins eredita da suo zio Bilbo un anello misterioso, che si rivela essere l'Anello del Potere forgiato dall'oscuro signore Sauron. Per impedire che torni nelle sue mani, Frodo parte dalla Contea con una compagnia di nove eroi tra hobbit, uomini, un elfo, un nano e il mago Gandalf, diretti verso il Monte Fato, l'unico luogo dove l'Anello può essere distrutto.",
+        locandina:"../img/anelli.jpg"
+},
     {
         titolo:"Interstellar",
         durata:169,
