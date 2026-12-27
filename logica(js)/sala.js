@@ -1,6 +1,6 @@
 var numFile=Number(localStorage.getItem("numFile"));
 var postiTot=Number(localStorage.getItem("postiTotali"));
-var postiOccupati=(localStorage.getItem("postiOccupati"));
+var postiOccupati=Number(localStorage.getItem("postiOccupati"));
 var indici=JSON.parse(localStorage.getItem("carello"));
 var colonne=postiTot/numFile;
 var filmUnici=[];
@@ -108,5 +108,15 @@ function contaFilm()
         return sezione;
     }
 
-
+function mostraSala()
+{
+    const cont=document.getElementById("sale");
+    for(let k=0;k<filmUnici.length;k++)
+    {
+        cont.appendChild(creaSala(k));
+    }
 }
+
+contaFilm();
+mostraSala();
+
