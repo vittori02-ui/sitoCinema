@@ -21,7 +21,7 @@ function contaFilm()
         }
         else quant[pos]++;
     }
-
+}
     function generaOccupati()
     {
         const matrice=[];
@@ -42,4 +42,71 @@ function contaFilm()
         }
         return matrice;
     }
+
+    function creaSala(k)
+    {
+        const f=filmUnici[k];
+        const occupati=generaOccupati();
+        const sezione=document.createElement("section");
+        sezione.className="sezioneSala";
+        const titolo=document.createElement("h2");
+        titolo.textContent=f.titolo+" - "+f.orario;
+        const contatore=document.createElement("p");
+        contatore.textContent="Posti scelti: 0 / "+quant[k];
+        const schermo=document.createElement("div");
+        schermo.className="schermo";
+        schermo.textContent="SCHERMO";
+        const griglia=document.createElement("div");
+        griglia.className="griglia";
+        griglia.style.gridTemplateColumns="30px repeat(" +colonne+" ,32px)";
+        for(let c=0;c<colonne;c++)
+        {
+            const id=r+"-"+c;
+            const posto=document.createElement("button");
+            posto.className="posto";
+            posto.textContent=c+1;
+            if(occupati[r][c])
+            {
+                posto.classList.add("occupato");
+                posto.disabled=true;
+            }
+            else
+            {
+                posto.addEventListener("click",function ()
+                {
+                    const scelti=selezionati[k];
+                    const pos=scelti.indexOf(id);
+                    if(pos!=-1)
+                    {
+                        scelti.splice(pos,1);
+                        posto.classList.remove("scelto");
+                    }
+                    else if(scelti.length<quant[k])
+                    {
+                        scelti.push(id);
+                        posto.classList.add("scelto");
+                    }
+                    else
+                    {
+                        alert("Hai già scelto "+quant[k]+" posti per questo film");
+                    }
+                    contatore.textContent="Posti scelti: "+scelti.length+" / "+quant[k];
+                });
+            }
+            griglia.appendChild(posto);
+        }
+        sezione.appendChild(titolo);
+        sezione.appendChild(contatore);
+        sezione.appendChild(schermo);
+        sezione.appendChild(griglia);
+        if(quant[k]>postiTot-postiOccupati)
+        {
+            const avviso=document.createElement("p");
+            avviso.textContent="attenzione i posti sono meno dei posti scelti";
+            sezione.appendChild(avviso);
+        }
+        return sezione;
+    }
+
+
 }
