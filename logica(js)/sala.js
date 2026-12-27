@@ -18,6 +18,16 @@ function mostraDati()
     document.getElementById("datiSala").textContent="File: "+numFile+" | Posti totali: "+postiTot+" | Occupati: "+postiOccupati;
 }
 
+function salvaPosti()
+{
+    const posti={};
+    for(let k=0;k<filmUnici.length;k++)
+    {
+        posti[elencoFilm.indexOf(filmUnici[k])]=selezionati[k];
+    }
+    localStorage.setItem("posti",JSON.stringify(posti));
+}
+const postiSalvati=JSON.parse(localStorage.getItem("posti"))||{};
 function contaFilm()
 {
     for(let i=0;i<indici.length;i++)
@@ -28,11 +38,22 @@ function contaFilm()
         {
             filmUnici.push(f);
             quant.push(1);
-            selezionati.push([]);
+            selezionati.push(postiSalvati[indici[i]]||[]);
         }
         else quant[pos]++;
     }
 }
+
+function filmOccupati()
+{
+    let chiave="occupati"+elencoFilm.indexOf(filmUnici[k]);
+    let salvata=localStorage.getItem(chiave);
+    if(salvata)return JSON.parse(salvata);
+    let m=generaOccupati();
+    localStorage.setItem(chiave,JSON.stringify(m));
+    return m;
+}
+
     function generaOccupati()
     {
         const matrice=[];
@@ -57,7 +78,7 @@ function contaFilm()
     function creaSala(k)
     {
         const f=filmUnici[k];
-        const occupati=generaOccupati();
+        const occupati=filmOccupati(k);
         const sezione=document.createElement("section");
         sezione.className="sezioneSala";
         const titolo=document.createElement("h2");
@@ -89,6 +110,7 @@ function contaFilm()
                 const posto=document.createElement("button");
                 posto.className="posto";
                 posto.textContent=c+1;
+                if(selezionati[k].indexOf(id)!=-1)posto.classList.add("scelto");
                 if(occupati[r][c])
                 {
                     posto.classList.add("occupato");
@@ -114,8 +136,9 @@ function contaFilm()
                         {
                             alert("Hai già scelto "+quant[k]+" posti per questo film");
                         }
-                        contatore.textContent="Posti scelti: "+scelti.length+" / "+quant[k];
+                        contatore.textContent="Posti scelti: "+selezionati[k].length+" / "+quant[k];
                         aggCarelloSala();
+                        salvaPosti();
                     });
                 }
                 griglia.appendChild(posto);
@@ -185,9 +208,14 @@ document.getElementById("reset").addEventListener("click",function ()
 
 document.getElementById("indietro").addEventListener("click",function ()
 {
-    //localStorage.setItem("carello",)
+    localStorage.setItem("carello",JSON.stringify(indici));
     window.location.href="film.html";
 });
+
+for(let k=0;k<filmUnici;k++)
+{
+    selezionati[k]=selezionati[k].slice(0,quant[k]);
+}
 
 contaFilm();
 mostraSala();

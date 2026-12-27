@@ -22,7 +22,11 @@ caricaFilm();*/
 var bottoneAvanti=document.getElementById("avanti");
 var carello=document.querySelector("aside");
 var filmScelti=[];
-
+var salvati=JSON.parse(localStorage.getItem("carello"))||[];
+for(let i=0;i<salvati.length;i++)
+{
+    filmScelti.push(elencoFilm[salvati[i]]);
+}
 function aggCarello()
 {
     let filmUnici=[];
@@ -158,8 +162,6 @@ function mostraFilm()
     });
 }
 
-mostraFilm();
-
 bottoneAvanti.addEventListener("click",function ()
 {
     if(filmScelti.length==0)
@@ -174,3 +176,10 @@ bottoneAvanti.addEventListener("click",function ()
     localStorage.setItem("carello",JSON.stringify(indici));
     window.location.href="sala.html";
 });
+
+mostraFilm();
+if(filmScelti.length>0)
+{
+    aggCarello();
+    carello.classList.add("visibile");
+}
