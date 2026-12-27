@@ -13,6 +13,11 @@ function esiste(r,c)
     return r*colonne+c<postiTot;
 }
 
+function mostraDati()
+{
+    document.getElementById("datiSala").textContent="File: "+numFile+" | Posti totali: "+postiTot+" | Occupati: "+postiOccupati;
+}
+
 function contaFilm()
 {
     for(let i=0;i<indici.length;i++)
@@ -64,7 +69,7 @@ function contaFilm()
         schermo.textContent="SCHERMO";
         const griglia=document.createElement("div");
         griglia.className="griglia";
-        griglia.style.gridTemplateColumns="30px repeat(5,32px) 30px repeat(5,32px)";
+        griglia.style.gridTemplateColumns="40px repeat(5,48px) 40px repeat(5,48px)";
         for(let r=0;r<numFile;r++)
         {
             if(!esiste(r,0))break;
@@ -110,6 +115,7 @@ function contaFilm()
                             alert("Hai già scelto "+quant[k]+" posti per questo film");
                         }
                         contatore.textContent="Posti scelti: "+scelti.length+" / "+quant[k];
+                        aggCarelloSala();
                     });
                 }
                 griglia.appendChild(posto);
@@ -137,6 +143,48 @@ function mostraSala()
     }
 }
 
+function nomePosto(id)
+{
+    const parti=id.split("-");
+    return String.fromCharCode(65+Number(parti[0]))+(Number(parti[1])+1);
+}
+
+function aggCarelloSala()
+{
+    const cont=document.getElementById("carello");
+    cont.innerHTML="";
+    const titolo=document.createElement("h2");
+    titolo.textContent="CARRELLO";
+    cont.appendChild(titolo);
+    const lista=document.createElement("ul");
+    let totale=0;
+    for(let k=0;k<filmUnici.length;k++)
+    {
+        const totale1=filmUnici[k].prezzo*quant[k];
+        totale+=totale1;
+        const riga=document.createElement("li");
+        const nomi=selezionati[k].map(nomePosto);
+        const postiTesto=nomi.length>0?nomi.join(", "):"nessun posto scelto";
+        const testo=document.createElement("span");
+        testo.textContent=filmUnici[k].titolo+" x"+quant[k]+" - "+totale1.toFixed(2)+" € | Posti: "+postiTesto;
+        riga.appendChild(testo);
+        lista.appendChild(riga);
+    }
+    cont.appendChild(lista);
+    const tot=document.createElement("p");
+    tot.textContent="Totale: "+totale.toFixed(2)+" €";
+    tot.style.fontWeight="bold";
+    cont.appendChild(tot);
+}
+
+document.getElementById("reset").addEventListener("click",function ()
+{
+    localStorage.clear();
+    window.location.href="index.html";
+});
+
 contaFilm();
 mostraSala();
+mostraDati();
+aggCarelloSala();
 
