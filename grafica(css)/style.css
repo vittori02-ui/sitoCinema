@@ -353,3 +353,75 @@ h1
     transform: scale(1.20);
     background-color: lightgreen;
 }
+/*riepilogo*/
+.pagina_riepilogo #riepilogo
+{
+    background-color: lightblue;
+    color: black;
+    width: 600px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: left;
+    margin: auto 0;
+}
+
+.pagina_riepilogo #riepilogo ul
+{
+    list-style: none;
+    padding: 0;
+}
+
+.pagina_riepilogo #riepilogo li
+{
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.pagina_riepilogo #bottoni
+{
+    display: flex;
+    justify-content: space-between;
+    gap:20px;
+    margin-top: 20px;
+}
+
+.pagina_riepilogo #bottoni button,
+#dialogConferma button
+{
+    flex: 1;
+    height: 45px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: aquamarine;
+    font-size: larger;
+    cursor: pointer;
+}
+
+.pagina_riepilogo #bottoni button:hover,
+#dialogConferma button:hover
+{
+    background-color: lightseagreen;
+}
+
+#dialogConferma
+{
+    background-color: lightblue;
+    color:black;
+    border:none;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+#dialogConferma::backdrop
+{
+      background-color: rgba(0,0,0,0.7);
+}
+
+#dialogConferma button
+{
+    margin:10px 8px 0;
+    width: 90px;
+}
