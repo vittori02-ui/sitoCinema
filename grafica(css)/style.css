@@ -281,3 +281,75 @@ h1
     transform: scale(1.20);
     background-color: lightgreen;
 }
+
+.pagina_sala #contenuto
+{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 40px;
+}
+.pagina_sala aside
+{
+    width: 340px;
+    padding: 20px;
+    background-color: white;
+    color: black;
+    border-radius: 15px;
+    text-align: left;
+    position: sticky;
+    top:20px;
+}
+
+.pagina_sala aside ul
+{
+    list-style: none;
+    padding: 0;
+}
+
+.pagina_sala aside li
+{
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.pagina_sala aside button
+{
+    border: none;
+    border-color: 15px;
+    height: 45px;
+    width: 100%;
+    margin-top: 10px;
+    font-size: larger;
+    cursor: pointer;
+}
+
+#reset
+{
+    border-radius: 15px;
+    background-color: salmon;
+}
+#reset:hover
+{
+    transform: scale(1.10);
+    background-color: tomato;
+}
+#indietro
+{
+    background-color: aquamarine;
+    width: 120px;
+    height: 55px;
+    border:none;
+    border-radius: 20px;
+    margin: 30px 2px 50px;
+    font-size: larger;
+    cursor: pointer; 
+}
+#indietro:hover
+{
+    transform: scale(1.20);
+    background-color: lightgreen;
+}

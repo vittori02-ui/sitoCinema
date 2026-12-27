@@ -183,6 +183,12 @@ document.getElementById("reset").addEventListener("click",function ()
     window.location.href="index.html";
 });
 
+document.getElementById("indietro").addEventListener("click",function ()
+{
+    //localStorage.setItem("carello",)
+    window.location.href="film.html";
+});
+
 contaFilm();
 mostraSala();
 mostraDati();

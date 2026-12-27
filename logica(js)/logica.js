@@ -2,7 +2,7 @@
 parte del codice della prima pagina
 */
 //localStorage.clear();
-//if(localStorage.length!=0)window.location.href="film.html";
+if(localStorage.length!=0)window.location.href="film.html";
 var bottone=document.getElementById("invia");
 bottone.addEventListener("click",salva);
 console.log(localStorage.getItem("numFile"));
