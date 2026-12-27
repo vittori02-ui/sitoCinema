@@ -190,3 +190,93 @@ h1
 {
     transform: scale(1.3);
 }
+
+/*pagina sala*/
+.pagina_sala #sale
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap:40px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 40px;
+}
+
+.pagina_sala .sezioneSala
+{
+    padding: 30px 40px;
+    background-color: lightblue;
+    color:black;
+    padding: 20px 30px;
+    border-radius: 30px;
+}
+
+.pagina_sala .schermo
+{
+    background-color: white;
+    border-radius: 0 0 50% 50%;
+    padding: 10px;
+    margin: 10px 0 25px;
+    font-size: 16px;
+    letter-spacing: 4px;
+}
+
+.pagina_sala .griglia
+{
+    display: grid;
+    gap:10px;
+}
+
+.pagina_sala .etichetta
+{
+    font-weight: bold;
+    text-align: center;
+}
+
+.pagina_sala .posto
+{
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background-color: aquamarine;
+    font-size: 11px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.pagina_sala .posto:hover
+{
+    transform: scale(1.20);
+}
+
+.pagina_sala .posto.occupato
+{
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+.pagina_sala .posto.scelto
+{
+    background-color: orange;
+}
+
+#conferma
+{
+    background-color: aquamarine;
+    width: 120px;
+    height: 55px;
+    border:none;
+    border-radius: 20px;
+    margin: 30px 0 50px;
+    font-size: larger;
+    cursor: pointer;
+}
+
+#conferma:hover
+{
+    transform: scale(1.20);
+    background-color: lightgreen;
+}

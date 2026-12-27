@@ -1,11 +1,17 @@
+const postPerFila=10;
 var numFile=Number(localStorage.getItem("numFile"));
 var postiTot=Number(localStorage.getItem("postiTotali"));
 var postiOccupati=Number(localStorage.getItem("postiOccupati"));
 var indici=JSON.parse(localStorage.getItem("carello"));
-var colonne=postiTot/numFile;
+var colonne=postPerFila;
 var filmUnici=[];
 var quant=[];
 var selezionati=[];
+
+function esiste(r,c)
+{
+    return r*colonne+c<postiTot;
+}
 
 function contaFilm()
 {
@@ -34,7 +40,7 @@ function contaFilm()
         {
             const r=Math.floor(Math.random()*numFile);
             const c=Math.floor(Math.random()*colonne);
-            if(!matrice[r][c])
+            if(esiste(r,c)&&!matrice[r][c])
             {
                 matrice[r][c]=true;
                 messi++;
@@ -58,42 +64,56 @@ function contaFilm()
         schermo.textContent="SCHERMO";
         const griglia=document.createElement("div");
         griglia.className="griglia";
-        griglia.style.gridTemplateColumns="30px repeat(" +colonne+" ,32px)";
-        for(let c=0;c<colonne;c++)
+        griglia.style.gridTemplateColumns="30px repeat(5,32px) 30px repeat(5,32px)";
+        for(let r=0;r<numFile;r++)
         {
-            const id=r+"-"+c;
-            const posto=document.createElement("button");
-            posto.className="posto";
-            posto.textContent=c+1;
-            if(occupati[r][c])
+            if(!esiste(r,0))break;
+            const etichetta=document.createElement("span");
+            etichetta.className="etichetta";
+            etichetta.textContent=String.fromCharCode(65+r);
+            griglia.appendChild(etichetta);
+            for(let c=0;c<colonne;c++)
             {
-                posto.classList.add("occupato");
-                posto.disabled=true;
-            }
-            else
-            {
-                posto.addEventListener("click",function ()
+                if(c==5)griglia.appendChild(document.createElement("span"));
+                if(!esiste(r,c))
                 {
-                    const scelti=selezionati[k];
-                    const pos=scelti.indexOf(id);
-                    if(pos!=-1)
+                    griglia.appendChild(document.createElement("span"));
+                    continue;
+                }
+                const id=r+"-"+c;
+                const posto=document.createElement("button");
+                posto.className="posto";
+                posto.textContent=c+1;
+                if(occupati[r][c])
+                {
+                    posto.classList.add("occupato");
+                    posto.disabled=true;
+                }
+                else
+                {
+                    posto.addEventListener("click",function ()
                     {
-                        scelti.splice(pos,1);
-                        posto.classList.remove("scelto");
-                    }
-                    else if(scelti.length<quant[k])
-                    {
-                        scelti.push(id);
-                        posto.classList.add("scelto");
-                    }
-                    else
-                    {
-                        alert("Hai già scelto "+quant[k]+" posti per questo film");
-                    }
-                    contatore.textContent="Posti scelti: "+scelti.length+" / "+quant[k];
-                });
+                        const scelti=selezionati[k];
+                        const pos=scelti.indexOf(id);
+                        if(pos!=-1)
+                        {
+                            scelti.splice(pos,1);
+                            posto.classList.remove("scelto");
+                        }
+                        else if(scelti.length<quant[k])
+                        {
+                            scelti.push(id);
+                            posto.classList.add("scelto");
+                        }
+                        else
+                        {
+                            alert("Hai già scelto "+quant[k]+" posti per questo film");
+                        }
+                        contatore.textContent="Posti scelti: "+scelti.length+" / "+quant[k];
+                    });
+                }
+                griglia.appendChild(posto);
             }
-            griglia.appendChild(posto);
         }
         sezione.appendChild(titolo);
         sezione.appendChild(contatore);
